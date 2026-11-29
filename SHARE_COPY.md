@@ -12,6 +12,9 @@ Do not spam groups, message strangers, post where promotion is banned, or move m
 
 - 闲鱼：Windows 本地小工具包，29.90 元，适合 Excel 合并拆分、文件批量整理、图片压缩加水印。
 - Ko-fi：Python 微型自动化工具包，9 美元，适合 CSV 清理、文件夹整理、公开表格/链接提取、图片转换。
+- 可接小单：CSV 清洗格式化首版，适合统一姓名、日期、金额、缺失值、重复行并输出变更日志。
+- 可接小单：CSV 统计分析首版报告，适合做字段概览、描述统计、相关性和异常值初筛。
+- 可接小单：简历关键词提取样例，适合从授权简历里整理技能、教育和经验信号。
 
 页面和样例范围：
 https://wujinhh.github.io/local-file-tools-offer/
@@ -32,6 +35,9 @@ I put together a local-first file tools page for small sellers and operations/ad
 - Windows local tools bundle for Excel merge/split, batch file organization, and image compression/watermarking.
 - Python micro automation bundle for CSV cleanup, folder organization, public table/link extraction, and image conversion.
 - A small spreadsheet cleanup sample service with clear scope notes.
+- A CSV cleanup and formatting sample service for names, dates, amounts, duplicates, change logs, and XLSX report output.
+- A CSV statistical first-pass report service for summary stats, correlations, outlier flags, JSON, and XLSX report output.
+- A resume keyword extraction sample service for skills, education signals, experience signals, and Markdown/CSV output.
 
 Page:
 https://wujinhh.github.io/local-file-tools-offer/
@@ -44,3 +50,14 @@ Here is the offer page with purchase links and sample-scope notes:
 https://wujinhh.github.io/local-file-tools-offer/
 
 For a spreadsheet cleanup sample, send one authorized workbook or CSV plus the cleaning rules you care about most. The typical deliverable is a cleaned file, a change log, and a short summary sheet.
+
+For a CSV statistical report, send one authorized CSV plus the questions you want answered first. The typical deliverable is a summary statistics file, outlier flags, a JSON summary, and an XLSX report.
+
+CSV cleanup quote form:
+https://github.com/wujinhh/local-file-tools-offer/issues/new?template=csv_cleanup_quote.yml
+
+CSV report quote form:
+https://github.com/wujinhh/local-file-tools-offer/issues/new?template=csv_statistical_report_quote.yml
+
+Resume keyword quote form:
+https://github.com/wujinhh/local-file-tools-offer/issues/new?template=resume_keyword_quote.yml

@@ -1,0 +1,60 @@
+name: Resume keyword report quote request
+about: Publicly describe a small resume keyword extraction request before payment
+labels: quote-request, resume-keyword-report
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for public, non-sensitive scoping.
+
+        Do not upload real resumes, personal data, HR exports, account screenshots, payment details, passwords, API keys, or files you are not authorized to share.
+
+        If the work starts on a marketplace, payment and delivery must stay inside that marketplace.
+  - type: input
+    id: file_shape
+    attributes:
+      label: Resume file shape
+      description: Describe file count and file types only. Do not attach real resumes.
+      placeholder: Example: 5 DOCX resumes and 2 PDF resumes
+    validations:
+      required: true
+  - type: textarea
+    id: extraction_goal
+    attributes:
+      label: Extraction goal
+      description: Describe the desired keyword output without sharing private data.
+      placeholder: Example: extract skills, education signals, years of experience, and top matching keywords
+    validations:
+      required: true
+  - type: dropdown
+    id: expected_output
+    attributes:
+      label: Expected output
+      options:
+        - Keyword CSV plus Markdown summary
+        - Category counts plus education/experience signals
+        - JSON summary for another tool
+        - Not sure yet
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Same-day sample is enough
+        - 2-3 days is enough
+        - Not urgent
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: I will not upload real resumes, private files, or sensitive data in this public issue.
+          required: true
+        - label: I have the right to provide the files if a paid sample starts later.
+          required: true
+        - label: I understand this is keyword extraction, not an automated hiring or rejection decision.
+          required: true

@@ -1,0 +1,60 @@
+name: CSV statistical report quote request
+about: Publicly describe a small CSV analysis report before payment
+labels: quote-request, csv-statistical-report
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for public, non-sensitive scoping.
+
+        Do not upload real CSV files, customer data, personal data, account exports, payment details, passwords, API keys, or files you are not authorized to share.
+
+        If the work starts on a marketplace, payment and delivery must stay inside that marketplace.
+  - type: input
+    id: file_shape
+    attributes:
+      label: CSV shape
+      description: Describe file count, approximate rows, and column types only. Do not attach private files.
+      placeholder: Example: 2 CSV files, about 5,000 rows each, sales amounts and dates
+    validations:
+      required: true
+  - type: textarea
+    id: analysis_goal
+    attributes:
+      label: Analysis goal
+      description: Describe the questions you want answered without sharing private data.
+      placeholder: Example: summarize revenue by region, find unusual values, and check which numeric columns are correlated
+    validations:
+      required: true
+  - type: dropdown
+    id: expected_output
+    attributes:
+      label: Expected output
+      options:
+        - Summary statistics plus XLSX report
+        - Outlier flags plus short plain-language summary
+        - Correlations plus JSON summary
+        - Not sure yet
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - 24-hour first report is enough
+        - 2-3 days is enough
+        - Not urgent
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: I will not upload private files or sensitive data in this public issue.
+          required: true
+        - label: I have the right to provide the files if a paid sample starts later.
+          required: true
+        - label: I understand the report is a first-pass data summary, not financial, medical, legal, or investment advice.
+          required: true

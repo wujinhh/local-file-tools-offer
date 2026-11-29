@@ -1,0 +1,60 @@
+name: CSV cleanup quote request
+about: Publicly describe a small CSV cleanup and formatting request before payment
+labels: quote-request, csv-cleanup
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for public, non-sensitive scoping.
+
+        Do not upload real CSV files, customer data, personal data, account exports, payment details, passwords, API keys, or files you are not authorized to share.
+
+        If the work starts on a marketplace, payment and delivery must stay inside that marketplace.
+  - type: input
+    id: file_shape
+    attributes:
+      label: CSV file shape
+      description: Describe file count, approximate rows, and main columns only. Do not attach private files.
+      placeholder: Example: 3 CSV files, about 2,000 rows each, names, dates, amounts, status
+    validations:
+      required: true
+  - type: textarea
+    id: cleanup_goal
+    attributes:
+      label: Cleanup goal
+      description: Describe desired cleanup without sharing private data.
+      placeholder: Example: trim spaces, standardize dates, normalize currency amounts, remove duplicates, and return a change log
+    validations:
+      required: true
+  - type: dropdown
+    id: expected_output
+    attributes:
+      label: Expected output
+      options:
+        - Cleaned CSV plus change log
+        - Cleaned CSV plus XLSX report
+        - Deduplicated combined CSV
+        - Not sure yet
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Same-day first batch is enough
+        - 2-3 days is enough
+        - Not urgent
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: I will not upload private files or sensitive data in this public issue.
+          required: true
+        - label: I have the right to provide the files if a paid sample starts later.
+          required: true
+        - label: I understand ambiguous date formats need confirmation before final delivery.
+          required: true

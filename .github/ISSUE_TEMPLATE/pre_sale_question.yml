@@ -18,6 +18,9 @@ body:
         - Xianyu Windows local tools bundle
         - Ko-fi Python Micro Automation Bundle
         - Spreadsheet cleanup sample service
+        - CSV cleanup and formatting sample service
+        - CSV statistical first-pass report service
+        - Resume keyword extraction sample service
         - Not sure yet
     validations:
       required: true

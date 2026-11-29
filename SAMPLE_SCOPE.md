@@ -26,6 +26,86 @@ Not included:
 - processing files the buyer is not authorized to provide;
 - marketplace clients paying outside the marketplace.
 
+## CSV Cleanup and Formatting Sample
+
+Reference price: USD 55-85 or CNY equivalent.
+
+Suitable input:
+
+- one CSV file or a small folder of CSV files;
+- clear cleanup rules from the buyer;
+- authorized business, inventory, order, sales, or admin data.
+
+Typical output:
+
+- cleaned combined CSV;
+- change log with original and cleaned values;
+- run summary;
+- JSON summary;
+- XLSX report with summary, cleaned data, and change log.
+
+Not included:
+
+- private account scraping;
+- ambiguous date assumptions without buyer confirmation;
+- processing files the buyer is not authorized to provide;
+- marketplace clients paying outside the marketplace.
+
+## CSV Statistical First-Pass Report
+
+Reference price: USD 45-75 or CNY equivalent.
+
+Suitable input:
+
+- one CSV file or a small folder of CSV files;
+- clear questions from the buyer;
+- authorized business, inventory, sales, operations, survey, or admin data.
+
+Typical output:
+
+- run summary;
+- column profile;
+- descriptive statistics;
+- correlation table for numeric columns;
+- likely outlier flags;
+- JSON summary;
+- multi-sheet XLSX report.
+
+Not included:
+
+- private account scraping;
+- unsupported Excel formula repair unless scoped separately;
+- guaranteed business, financial, medical, legal, or investment conclusions;
+- processing files the buyer is not authorized to provide;
+- marketplace clients paying outside the marketplace.
+
+## Resume Keyword Extraction Sample
+
+Reference price: USD 20-30 or CNY equivalent.
+
+Suitable input:
+
+- a small number of resumes in TXT, DOCX, or PDF format;
+- files the buyer is authorized to provide;
+- a clear keyword extraction goal.
+
+Typical output:
+
+- keyword CSV;
+- skill category counts;
+- education signal lines;
+- experience signal lines;
+- top word list;
+- JSON summary;
+- Markdown report.
+
+Not included:
+
+- private HR account scraping;
+- unauthorized resumes or personal data shared publicly;
+- automated hiring, rejection, admissions, or employment decisions;
+- marketplace clients paying outside the marketplace.
+
 ## Xianyu Windows Tool Bundle
 
 Price: CNY 29.90.
