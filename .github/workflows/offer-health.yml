@@ -1,0 +1,59 @@
+name: Offer health check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public offer links and local assets
+        env:
+          LANDING_URL: https://wujinhh.github.io/local-file-tools-offer/
+          XIANYU_URL: https://www.goofish.com/item?id=1056355424604
+          PRE_SALE_URL: https://github.com/wujinhh/local-file-tools-offer/issues/new?template=pre_sale_question.yml
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+          import urllib.error
+          import urllib.request
+
+          required = [
+              pathlib.Path("index.html"),
+              pathlib.Path("robots.txt"),
+              pathlib.Path("sitemap.xml"),
+              pathlib.Path("assets/china_seller_tool_bundle_detail.png"),
+              pathlib.Path(".github/ISSUE_TEMPLATE/csv_cleanup_quote.yml"),
+              pathlib.Path(".github/ISSUE_TEMPLATE/csv_statistical_report_quote.yml"),
+              pathlib.Path(".github/ISSUE_TEMPLATE/resume_keyword_quote.yml"),
+          ]
+          missing = [str(path) for path in required if not path.is_file()]
+          if missing:
+              raise SystemExit("Missing required offer assets: " + ", ".join(missing))
+
+          urls = {
+              "landing": os.environ["LANDING_URL"],
+              "xianyu": os.environ["XIANYU_URL"],
+              "pre_sale_form": os.environ["PRE_SALE_URL"],
+          }
+          headers = {"User-Agent": "offer-health-check/1.0"}
+          for name, url in urls.items():
+              request = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      if response.status >= 400:
+                          raise SystemExit(f"{name} returned HTTP {response.status}")
+                      print(f"{name}: HTTP {response.status}")
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f"{name} returned HTTP {error.code}") from error
+              except urllib.error.URLError as error:
+                  raise SystemExit(f"{name} failed: {error.reason}") from error
+          PY
